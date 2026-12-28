@@ -3,11 +3,14 @@ package com.example.todolistapp;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.ViewGroup;
 
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
@@ -37,6 +40,14 @@ public class TodoPagerActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_todo_pager);
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.todo_view_pager), (view, insets) -> {
+            androidx.core.graphics.Insets statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars());
+            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
+            params.topMargin = statusBarInsets.top + 16; // Preserve original 16dp margin
+            view.setLayoutParams(params);
+            return insets;
+        });
 
         UUID todoId = (UUID) getIntent().getSerializableExtra(EXTRA_TODO_ID);
 

@@ -56,20 +56,17 @@ public class TodoListFragment extends Fragment {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()){
-            case R.id.new_todo:
+        int itemId = item.getItemId();
+        if (itemId == R.id.new_todo) {
+            Todo todo = new Todo();
+            TodoModel.get(getActivity()).addTodo(todo);
 
-                Todo todo = new Todo();
-                TodoModel.get(getActivity()).addTodo(todo);
+            Intent intent = TodoPagerActivity.newIntent(getActivity(), todo.getId());
+            startActivity(intent);
 
-                Intent intent = TodoPagerActivity.newIntent(getActivity(), todo.getId());
-  //              Intent intent = TodoActivity.newIntent(getActivity(), todo.getId());
-                startActivity(intent);
-
-                return true;
-
-            default:
-                return super.onOptionsItemSelected(item);
+            return true;
+        } else {
+            return super.onOptionsItemSelected(item);
         }
     }
 
